@@ -1,0 +1,11 @@
+# WorkBuddy MCP Configuration Patch
+# File: ~/.workbuddy/mcp.json
+# Add this entry inside the "mcpServers" object, after "mempalace" entry:
+
+"codebase-memory-mcp": {
+  "timeout": 60,
+  "type": "stdio",
+  "command": "C:\\Users\\ak000\\AppData\\Local\\Programs\\codebase-memory-mcp\\codebase-memory-mcp.exe",
+  "args": [],
+  "disabled": false
+}

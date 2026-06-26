@@ -1,0 +1,16 @@
+# Reasonix config.toml Patch
+# File: ~/AppData/Roaming/reasonix/config.toml
+#
+# 1. Add at end of file (after mempalace [[plugins]] block):
+
+# [[plugins]]
+# name    = "codebase-memory-mcp"
+# command = "C:/Users/ak000/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe"
+
+# 2. In [agent] system_prompt, change "GBRAIN + MemPalace" to:
+# "GBRAIN + MemPalace + CBM 检索。重要：使用 CBM (14 tools: trace_path/search_graph/
+#  get_architecture/detect_changes/query_graph/semantic_query/search_code) 查找代码结构后，
+#  必须同步查 MemPalace KG (mempalace_kg_query) 获取该实体的关联踩坑(has_pitfall)、
+#  关联文档(has_documentation)、优先级(priority)和调用度(has_degree)。"
+
+# 3. Alternatively, add CBM via Reasonix Desktop UI: Settings → MCP → Add

@@ -1,0 +1,182 @@
+title: "四系统记忆架构集成 v2.0" {
+  style: {
+    font-size: 28
+    fill: "#0A0F25"
+    font-color: "#FFFFFF"
+  }
+}
+
+direction: down
+
+# ── Agent 层 ──
+agent: "WorkBuddy Agent\n(10 Hook 事件驱动)" {
+  style: {
+    fill: "#0D32B2"
+    font-color: "#FFFFFF"
+    font-size: 18
+  }
+}
+
+# ── MCP 层 ──
+mcp_layer: "MCP 协议层" {
+  style: {
+    fill: "#1a1a2e"
+    stroke: "#0D32B2"
+    font-color: "#676C7E"
+  }
+
+  mempalace_mcp: "MemPalace MCP\n29 tools\n(记忆/日记/KG)" {
+    style: {
+      fill: "#2d6a4f"
+      font-color: "#FFFFFF"
+    }
+  }
+  cbm_mcp: "CBM MCP\n14 tools\n(代码图/追踪/变更)" {
+    style: {
+      fill: "#e17055"
+      font-color: "#FFFFFF"
+    }
+  }
+}
+
+agent -> mempalace_mcp: "查询/写入"
+agent -> cbm_mcp: "查询/索引"
+
+# ── 中枢路由层 ──
+kg_hub: "MemPalace KG — 中枢路由层\n(2000+ entities, 三级权重, 时间衰减)" {
+  style: {
+    fill: "#fdcb6e"
+    font-color: "#2d3436"
+    font-size: 16
+    stroke: "#f39c12"
+    stroke-width: 3
+  }
+}
+
+mempalace_mcp -> kg_hub: "全量 CBM 实体\n+ GBRAIN 关联\n+ LLM Wiki 关联"
+
+# ── 四系统层 ──
+systems: "四系统存储层" {
+  style: {
+    fill: "#1a1a2e"
+    stroke: "#636e72"
+    font-color: "#676C7E"
+  }
+
+  cbm_store: "CBM\nSQLite AST 图\n调用链/路由/类型\nNomic 嵌入(内置)" {
+    style: {
+      fill: "#e17055"
+      font-color: "#FFFFFF"
+    }
+    width: 260
+  }
+
+  gbrain: "GBRAIN\nPGLite 语义搜索\n57页/335chunk\nQwen3-Embedding" {
+    style: {
+      fill: "#6c5ce7"
+      font-color: "#FFFFFF"
+    }
+    width: 260
+  }
+
+  llm_wiki: "LLM Wiki\n23 pit-*.md\n结构化踩坑经验\nKarpathy 模式" {
+    style: {
+      fill: "#0984e3"
+      font-color: "#FFFFFF"
+    }
+    width: 260
+  }
+
+  mempalace_store: "MemPalace\nChromaDB 向量\n42 drawer/7 wing\n会话记忆" {
+    style: {
+      fill: "#2d6a4f"
+      font-color: "#FFFFFF"
+    }
+    width: 260
+  }
+}
+
+kg_hub -> cbm_store: "trace_path / search_graph"
+kg_hub -> gbrain: "语义搜索文档"
+kg_hub -> llm_wiki: "匹配踩坑记录"
+kg_hub -> mempalace_store: "历史决策/日记"
+
+# ── 跨系统桥接 (双向) ──
+kg_hub <-> cbm_store: "① 代码→文档: has_documentation\n③ 踩坑→代码: applies_to_code" {
+  style: {
+    stroke-dash: 4
+    stroke: "#e94560"
+    stroke-width: 2
+  }
+}
+kg_hub <-> gbrain: "② 代码→踩坑: has_pitfall\n① 代码→文档: has_documentation" {
+  style: {
+    stroke-dash: 4
+    stroke: "#00b894"
+    stroke-width: 2
+  }
+}
+kg_hub <-> llm_wiki: "② 代码→踩坑: has_pitfall\n③ 踩坑→代码: applies_to_code" {
+  style: {
+    stroke-dash: 4
+    stroke: "#f39c12"
+    stroke-width: 2
+  }
+}
+
+# ── 数据源层 ──
+sources: "数据源" {
+  style: {
+    fill: "#1a1a2e"
+    stroke: "#636e72"
+    font-color: "#676C7E"
+  }
+
+  repos: "Code Repositories\nD:\\real_time_recommendation_space\nD:\\gstack_tems" {
+    style: {
+      fill: "#636e72"
+      font-color: "#FFFFFF"
+    }
+  }
+  docs: "文档来源\nD:\\new_soft_ware\\documents\n~/.workbuddy/wiki-knowledge" {
+    style: {
+      fill: "#636e72"
+      font-color: "#FFFFFF"
+    }
+  }
+}
+
+cbm_store -> repos: "索引/自动同步"
+gbrain -> docs: "embed/import"
+llm_wiki -> docs: "LLM 写入"
+
+# ── Hook 桥接流程 ──
+hooks_flow: "Hook 自动化桥接流程" {
+  style: {
+    fill: "#1a1a2e"
+    stroke: "#fdcb6e"
+    font-color: "#676C7E"
+    stroke-dash: 3
+  }
+
+  step1: "① SessionStart\n  index_status + architecture 注入" {
+    style.fill: "#0D32B2"
+    style.font-color: "#FFFFFF"
+  }
+  step2: "② PreToolUse: Write/Edit\n  detect_changes → advisory" {
+    style.fill: "#e17055"
+    style.font-color: "#FFFFFF"
+  }
+  step3: "③ PostToolUse: Git commit\n  index_repository + entity_sync" {
+    style.fill: "#2d6a4f"
+    style.font-color: "#FFFFFF"
+  }
+  step4: "④ Stop\n  mem_store → 跨系统关联持久化" {
+    style.fill: "#6c5ce7"
+    style.font-color: "#FFFFFF"
+  }
+
+  step1 -> step2 -> step3 -> step4
+}
+
+agent -> hooks_flow: "事件触发"

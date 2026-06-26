@@ -1,0 +1,15 @@
+# WorkBuddy settings.json Hook Patch
+# File: ~/.codebuddy/settings.json
+# Add these matchers inside the "hooks" object:
+
+# "PreToolUse": (append to existing array)
+# {
+#   "matcher": "Write|Edit|multi_edit",
+#   "command": "C:\\Users\\ak000\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\new_soft_ware\\.codebuddy\\hooks\\cbm_detect_changes.py"
+# }
+
+# "PostToolUse": (append to existing array)
+# {
+#   "matcher": "bash.*git.*commit",
+#   "command": "C:\\Users\\ak000\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\new_soft_ware\\.codebuddy\\hooks\\cbm_entity_sync.py"
+# }

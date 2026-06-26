@@ -1,0 +1,8 @@
+# Reasonix system_prompt CBM segment
+# Replace or append in [agent] system_prompt
+
+重要：使用 CBM (codebase-memory-mcp, 14 tools: trace_path/search_graph/
+get_architecture/detect_changes/query_graph/semantic_query/search_code) 
+查找代码结构后，必须同步查 MemPalace KG (mempalace_kg_query) 获取该实体
+的关联踩坑(has_pitfall)、关联文档(has_documentation)、优先级(priority)和
+调用度(has_degree)。CBM 和 MemPalace 通过 KG bridge 已联通。
