@@ -34,7 +34,9 @@ cbm-four-system-bridge/
 │   └── cbm_entity_sync.py       # PostToolUse: Git commit 增量同步
 ├── config/                       # 外部配置文件记录
 ├── docs/                         # 调研报告 + TODOLIST + 架构图
-└── templates/                    # GStack 任务模板
+├── templates/                    # GStack 任务模板
+├── skills/                       # 🆕 v1.2: AgentSkills 标准合规 skills (gstack-*, grill-me, d2, cbm-bridge)
+└── gstack-skills/                # GStack 6 skills CBM 集成版 (历史归档)
 ```
 
 ## 验证
